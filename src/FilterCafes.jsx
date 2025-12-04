@@ -1,11 +1,57 @@
 import React, { useState, useEffect } from 'react';
 
-export default FilterCafes = () => {
-    return (
-        <div className='controls'>
-            <select name='subway' id='subway'>
-                <option value='ALL'>Все</option>
-            </select>
-        </div>
-    )
-}
+const subwayOptions = [
+  {
+    name: "Арбатская",
+    code: "Arbat",
+  },
+  {
+    name: "Александровский сад",
+    code: "Alexanders Garden",
+  },
+  {
+    name: "Московская",
+    code: "Moscow",
+  },
+  {
+    name: "Парк Культуры",
+    code: "Culture",
+  },
+  {
+    name: "Театральная",
+    code: "Theater",
+  },
+];
+
+const FilterCafes = ({ onFilterChange }) => {
+  const [selectedSubway, setSelectedSubway] = useState('All');
+
+  const handleChange = (event) => {
+    const value = event.target.value;
+    setSelectedSubway(value);
+    
+    if (onFilterChange) {
+      onFilterChange(value);
+    }
+  };
+
+  return (
+    <div className="controls">
+      <select 
+        name="subway" 
+        id="subway"
+        value={selectedSubway}
+        onChange={handleChange}
+      >
+        <option value="All">Все</option>
+        {subwayOptions.map(station => (
+          <option key={station.code} value={station.code}>
+            {station.name}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+};
+
+export default FilterCafes;
