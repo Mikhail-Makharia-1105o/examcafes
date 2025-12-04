@@ -11,15 +11,20 @@ const CafesTable = () => {
     const fetchCafes = async () => {
       try {
         setLoading(true);
-        const response = await fetch('/cafes');
+        const response = await fetch('/cafes',
+            {
+                method: "GET"
+            }
+        );
         
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         
         const data = await response.json();
-        setCafes(data);
-        setFilteredCafes(data);
+        console.log(data)
+        setCafes(data.cafes);
+        setFilteredCafes(data.cafes);
       } catch (err) {
         setError(err.message);
         console.error('Ошибка при загрузке данных:', err);
@@ -32,10 +37,11 @@ const CafesTable = () => {
   }, []);
 
   const handleFilterChange = (subway) => {
+    console.log(subway)
     if (subway === 'All') {
       setFilteredCafes(cafes);
     } else {
-      const filtered = cafes.filter(cafe => cafe.subwayCode === subway);
+      const filtered = Array.isArray(cafes) && cafes.filter(cafe => cafe.subwayCode === subway);
       setFilteredCafes(filtered);
     }
   };
@@ -69,7 +75,7 @@ const CafesTable = () => {
           <p>Нет кафе для отображения</p>
         ) : (
           <ul className='cardsList'>
-            {filteredCafes.map(cafe => (
+            {Array.isArray(filteredCafes) && filteredCafes.map(cafe => (
               <li key={cafe.id} className="card">
                 <img 
                   src={cafe.img || "https://via.placeholder.com/150"} 
